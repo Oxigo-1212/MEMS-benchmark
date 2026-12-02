@@ -40,7 +40,7 @@ Merging file parsing into the solver functions would couple numerical code to te
 
 - **Independent testing:** Backend engineers can construct `BenchmarkCase` instances directly without writing `.txt` files.
 - **Guaranteed preconditions:** Solvers receive only validated parameters, so numerical loops do not repeat input range checks.
-- **Parallel delivery:** Frontend and backend engineers can build and merge their packages concurrently against `benchmark/models.py`.
+- **Parallel delivery:** Frontend and backend engineers can build and merge their packages concurrently against `models.py`.
 
 ## 3. Mathematical Model
 
@@ -61,7 +61,7 @@ An equilibrium $u^*$ satisfies $f(u^*) = 0$. Because $f(u)$ is a cubic polynomia
 
 ## 4. Data Model
 
-All shared types live in `benchmark/models.py` and use Python 3.14 standard-library `dataclasses` and `enum`. Every dataclass must set `frozen=True` and `slots=True` so instances are immutable across the boundary.
+All shared types live in `models.py` and use Python 3.14 standard-library `dataclasses` and `enum`. Every dataclass must set `frozen=True` and `slots=True` so instances are immutable across the boundary.
 
 ### 4.1. Enumerations
 
@@ -134,7 +134,7 @@ class IterationRecord:
 - **`iteration`:** 1-based iteration index (`1` to `max_iter`).
 - **`u`:** Displacement estimate produced at this iteration.
 - **`residual`:** Value of $f(u)$ at this iteration.
-- **`step_size`:** $|u_k - u_{k-1}|$ for `newton`, `secant`, and `secant_fixed` (or $|b - a|$ on an initial bracket step), or current bracket width $|b_k - a_k|$ for `bisection` and `secant_swap`; `None` when not defined.
+- **`step_size`:** Use $|u_k - u_{k-1}|$ for `newton` and `secant`. Use the bracket width before the update for `bisection` and `secant_swap`. For `secant_fixed`, use the initial bracket width in the first iteration and $|u_k - u_{k-1}|$ thereafter. Use `None` when the step is undefined.
 
 `SolverResult` is the complete return value of a backend run:
 
@@ -164,14 +164,14 @@ class SolverResult:
 
 ### 4.4. Callable signatures
 
-The frontend exposes two public entry points in `benchmark/frontend/parser.py`:
+The frontend exposes two public entry points in `frontend/parser.py`:
 
 ```python
 def parse_benchmark_file(path: Path) -> BenchmarkSuite: ...
 def parse_benchmark_text(text: str, source_name: str = "<memory>") -> BenchmarkSuite: ...
 ```
 
-The backend exposes one public entry point in `benchmark/backend/__init__.py`:
+The backend exposes one public entry point in `backend/__init__.py`:
 
 ```python
 def solve_case(case: BenchmarkCase) -> SolverResult: ...
@@ -179,7 +179,7 @@ def solve_case(case: BenchmarkCase) -> SolverResult: ...
 
 ## 5. Error Handling
 
-Shared exceptions live in `benchmark/errors.py`.
+Shared exceptions live in `errors.py`.
 
 - **`BenchmarkError(Exception)`:** Base exception for all domain errors in `benchmark`.
 - **`ConfigParseError(BenchmarkError)`:** Raised by the frontend when `.txt` syntax, types, or parameter constraints fail. Must carry `source_name: str`, `line_number: int`, and `detail: str`.
@@ -191,8 +191,8 @@ Numerical failures (divergence, zero derivative, invalid bracket, or hitting `ma
 
 | Path | Owner | Responsibility |
 | :--- | :--- | :--- |
-| `benchmark/models.py` | Shared | Immutable dataclasses and enums defined in Section 4. |
-| `benchmark/errors.py` | Shared | Shared exception classes defined in Section 5. |
-| `benchmark/frontend/` | Frontend engineer | `.txt` lexer, parser, and validator. |
-| `benchmark/backend/` | Backend engineer | $f(u)$ model, all 5 numerical methods, and `solve_case`. |
-| `benchmark/main.py` | Integration | Command-Line Interface (CLI) wiring `parse_benchmark_file` to `solve_case` and formatting output. |
+| `models.py` | Shared | Immutable dataclasses and enums defined in Section 4. |
+| `errors.py` | Shared | Shared exception classes defined in Section 5. |
+| `frontend/` | Frontend engineer | `.txt` lexer, parser, and validator. |
+| `backend/` | Backend engineer | $f(u)$ model, all 5 numerical methods, and `solve_case`. |
+| `main.py` | Integration | Command-Line Interface (CLI) wiring `parse_benchmark_file` to `solve_case` and formatting output. |
