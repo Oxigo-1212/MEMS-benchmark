@@ -1,6 +1,6 @@
-def main():
-    print("Hello from benchmark!")
+from pathlib import Path
+from frontend import parse_benchmark_file
 
-
-if __name__ == "__main__":
-    main()
+suite = parse_benchmark_file(Path("datasets/example.txt"))
+for case in suite.cases:
+    print(case.case_id, case.method, case.r)
