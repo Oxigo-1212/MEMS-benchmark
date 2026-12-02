@@ -1,7 +1,7 @@
 # MEMS-benchmark Frontend Specification
 
 - **Purpose:** Specify the `.txt` dataset grammar, parsing pipeline, and validation rules for the configuration frontend.
-- **For:** Frontend engineers implementing `benchmark/frontend/`.
+- **For:** Frontend engineers implementing `frontend/`.
 - **Version:** 0.1.0 (2026-11-29)
 - **Instead of this:** Read [the shared interface contract](contract.md) for shared types and error classes, or read [the backend specification](backend.md) for solver algorithms.
 
@@ -18,7 +18,7 @@
 
 The frontend parses a plain-text (`.txt`) benchmark dataset into an immutable `BenchmarkSuite` defined in [the shared interface contract](contract.md). It uses only the Python 3.14 standard library and does not depend on any backend solver code.
 
-The frontend engineer owns `benchmark/frontend/` and must expose `parse_benchmark_file(path: Path) -> BenchmarkSuite` and `parse_benchmark_text(text: str, source_name: str = "<memory>") -> BenchmarkSuite` from `benchmark/frontend/parser.py`. Every syntax or validation fault must raise `ConfigParseError` with the exact 1-based line number.
+The frontend engineer owns `frontend/` and must expose `parse_benchmark_file(path: Path) -> BenchmarkSuite` and `parse_benchmark_text(text: str, source_name: str = "<memory>") -> BenchmarkSuite` from `frontend/parser.py`. Every syntax or validation fault must raise `ConfigParseError` with the exact 1-based line number.
 
 ## 2. Plain-Text Configuration Grammar
 
@@ -55,7 +55,7 @@ The diagram shows five sequential stages from raw text to `BenchmarkSuite`. The 
 
 ### 3.1. Internal data structures
 
-Use these internal structures in `benchmark/frontend/parser.py`:
+Use these internal structures in `frontend/parser.py`:
 
 - **`RawEntry(key: str, value: str, line_number: int)`:** Frozen dataclass storing one parsed key-value assignment and its exact 1-based line number.
 - **`RawBlock(case_id: str | None, header_line: int, entries: dict[str, RawEntry])`:** Maps each key name (`str`) to its `RawEntry`. `case_id` is `None` for the `[defaults]` block and a non-empty `str` for a case block.
