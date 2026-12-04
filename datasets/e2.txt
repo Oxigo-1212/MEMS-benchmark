@@ -1,0 +1,1601 @@
+# E2: Initial guesses u0 = 0.00..0.99 at r = 0.9, stop = residual, tol = 1e-12
+
+[e2_newton_00]
+method = newton
+r = 0.9
+initial = 0.00
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_00]
+method = secant
+r = 0.9
+initial = 0.00, 0.01
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_01]
+method = newton
+r = 0.9
+initial = 0.01
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_01]
+method = secant
+r = 0.9
+initial = 0.01, 0.02
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_02]
+method = newton
+r = 0.9
+initial = 0.02
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_02]
+method = secant
+r = 0.9
+initial = 0.02, 0.03
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_03]
+method = newton
+r = 0.9
+initial = 0.03
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_03]
+method = secant
+r = 0.9
+initial = 0.03, 0.04
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_04]
+method = newton
+r = 0.9
+initial = 0.04
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_04]
+method = secant
+r = 0.9
+initial = 0.04, 0.05
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_05]
+method = newton
+r = 0.9
+initial = 0.05
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_05]
+method = secant
+r = 0.9
+initial = 0.05, 0.06
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_06]
+method = newton
+r = 0.9
+initial = 0.06
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_06]
+method = secant
+r = 0.9
+initial = 0.06, 0.07
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_07]
+method = newton
+r = 0.9
+initial = 0.07
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_07]
+method = secant
+r = 0.9
+initial = 0.07, 0.08
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_08]
+method = newton
+r = 0.9
+initial = 0.08
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_08]
+method = secant
+r = 0.9
+initial = 0.08, 0.09
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_09]
+method = newton
+r = 0.9
+initial = 0.09
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_09]
+method = secant
+r = 0.9
+initial = 0.09, 0.10
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_10]
+method = newton
+r = 0.9
+initial = 0.10
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_10]
+method = secant
+r = 0.9
+initial = 0.10, 0.11
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_11]
+method = newton
+r = 0.9
+initial = 0.11
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_11]
+method = secant
+r = 0.9
+initial = 0.11, 0.12
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_12]
+method = newton
+r = 0.9
+initial = 0.12
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_12]
+method = secant
+r = 0.9
+initial = 0.12, 0.13
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_13]
+method = newton
+r = 0.9
+initial = 0.13
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_13]
+method = secant
+r = 0.9
+initial = 0.13, 0.14
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_14]
+method = newton
+r = 0.9
+initial = 0.14
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_14]
+method = secant
+r = 0.9
+initial = 0.14, 0.15
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_15]
+method = newton
+r = 0.9
+initial = 0.15
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_15]
+method = secant
+r = 0.9
+initial = 0.15, 0.16
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_16]
+method = newton
+r = 0.9
+initial = 0.16
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_16]
+method = secant
+r = 0.9
+initial = 0.16, 0.17
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_17]
+method = newton
+r = 0.9
+initial = 0.17
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_17]
+method = secant
+r = 0.9
+initial = 0.17, 0.18
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_18]
+method = newton
+r = 0.9
+initial = 0.18
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_18]
+method = secant
+r = 0.9
+initial = 0.18, 0.19
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_19]
+method = newton
+r = 0.9
+initial = 0.19
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_19]
+method = secant
+r = 0.9
+initial = 0.19, 0.20
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_20]
+method = newton
+r = 0.9
+initial = 0.20
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_20]
+method = secant
+r = 0.9
+initial = 0.20, 0.21
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_21]
+method = newton
+r = 0.9
+initial = 0.21
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_21]
+method = secant
+r = 0.9
+initial = 0.21, 0.22
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_22]
+method = newton
+r = 0.9
+initial = 0.22
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_22]
+method = secant
+r = 0.9
+initial = 0.22, 0.23
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_23]
+method = newton
+r = 0.9
+initial = 0.23
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_23]
+method = secant
+r = 0.9
+initial = 0.23, 0.24
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_24]
+method = newton
+r = 0.9
+initial = 0.24
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_24]
+method = secant
+r = 0.9
+initial = 0.24, 0.25
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_25]
+method = newton
+r = 0.9
+initial = 0.25
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_25]
+method = secant
+r = 0.9
+initial = 0.25, 0.26
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_26]
+method = newton
+r = 0.9
+initial = 0.26
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_26]
+method = secant
+r = 0.9
+initial = 0.26, 0.27
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_27]
+method = newton
+r = 0.9
+initial = 0.27
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_27]
+method = secant
+r = 0.9
+initial = 0.27, 0.28
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_28]
+method = newton
+r = 0.9
+initial = 0.28
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_28]
+method = secant
+r = 0.9
+initial = 0.28, 0.29
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_29]
+method = newton
+r = 0.9
+initial = 0.29
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_29]
+method = secant
+r = 0.9
+initial = 0.29, 0.30
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_30]
+method = newton
+r = 0.9
+initial = 0.30
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_30]
+method = secant
+r = 0.9
+initial = 0.30, 0.31
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_31]
+method = newton
+r = 0.9
+initial = 0.31
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_31]
+method = secant
+r = 0.9
+initial = 0.31, 0.32
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_32]
+method = newton
+r = 0.9
+initial = 0.32
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_32]
+method = secant
+r = 0.9
+initial = 0.32, 0.33
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_33]
+method = newton
+r = 0.9
+initial = 0.33
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_33]
+method = secant
+r = 0.9
+initial = 0.33, 0.34
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_34]
+method = newton
+r = 0.9
+initial = 0.34
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_34]
+method = secant
+r = 0.9
+initial = 0.34, 0.35
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_35]
+method = newton
+r = 0.9
+initial = 0.35
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_35]
+method = secant
+r = 0.9
+initial = 0.35, 0.36
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_36]
+method = newton
+r = 0.9
+initial = 0.36
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_36]
+method = secant
+r = 0.9
+initial = 0.36, 0.37
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_37]
+method = newton
+r = 0.9
+initial = 0.37
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_37]
+method = secant
+r = 0.9
+initial = 0.37, 0.38
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_38]
+method = newton
+r = 0.9
+initial = 0.38
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_38]
+method = secant
+r = 0.9
+initial = 0.38, 0.39
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_39]
+method = newton
+r = 0.9
+initial = 0.39
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_39]
+method = secant
+r = 0.9
+initial = 0.39, 0.40
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_40]
+method = newton
+r = 0.9
+initial = 0.40
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_40]
+method = secant
+r = 0.9
+initial = 0.40, 0.41
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_41]
+method = newton
+r = 0.9
+initial = 0.41
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_41]
+method = secant
+r = 0.9
+initial = 0.41, 0.42
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_42]
+method = newton
+r = 0.9
+initial = 0.42
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_42]
+method = secant
+r = 0.9
+initial = 0.42, 0.43
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_43]
+method = newton
+r = 0.9
+initial = 0.43
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_43]
+method = secant
+r = 0.9
+initial = 0.43, 0.44
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_44]
+method = newton
+r = 0.9
+initial = 0.44
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_44]
+method = secant
+r = 0.9
+initial = 0.44, 0.45
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_45]
+method = newton
+r = 0.9
+initial = 0.45
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_45]
+method = secant
+r = 0.9
+initial = 0.45, 0.46
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_46]
+method = newton
+r = 0.9
+initial = 0.46
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_46]
+method = secant
+r = 0.9
+initial = 0.46, 0.47
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_47]
+method = newton
+r = 0.9
+initial = 0.47
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_47]
+method = secant
+r = 0.9
+initial = 0.47, 0.48
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_48]
+method = newton
+r = 0.9
+initial = 0.48
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_48]
+method = secant
+r = 0.9
+initial = 0.48, 0.49
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_49]
+method = newton
+r = 0.9
+initial = 0.49
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_49]
+method = secant
+r = 0.9
+initial = 0.49, 0.50
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_50]
+method = newton
+r = 0.9
+initial = 0.50
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_50]
+method = secant
+r = 0.9
+initial = 0.50, 0.51
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_51]
+method = newton
+r = 0.9
+initial = 0.51
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_51]
+method = secant
+r = 0.9
+initial = 0.51, 0.52
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_52]
+method = newton
+r = 0.9
+initial = 0.52
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_52]
+method = secant
+r = 0.9
+initial = 0.52, 0.53
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_53]
+method = newton
+r = 0.9
+initial = 0.53
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_53]
+method = secant
+r = 0.9
+initial = 0.53, 0.54
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_54]
+method = newton
+r = 0.9
+initial = 0.54
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_54]
+method = secant
+r = 0.9
+initial = 0.54, 0.55
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_55]
+method = newton
+r = 0.9
+initial = 0.55
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_55]
+method = secant
+r = 0.9
+initial = 0.55, 0.56
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_56]
+method = newton
+r = 0.9
+initial = 0.56
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_56]
+method = secant
+r = 0.9
+initial = 0.56, 0.57
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_57]
+method = newton
+r = 0.9
+initial = 0.57
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_57]
+method = secant
+r = 0.9
+initial = 0.57, 0.58
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_58]
+method = newton
+r = 0.9
+initial = 0.58
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_58]
+method = secant
+r = 0.9
+initial = 0.58, 0.59
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_59]
+method = newton
+r = 0.9
+initial = 0.59
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_59]
+method = secant
+r = 0.9
+initial = 0.59, 0.60
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_60]
+method = newton
+r = 0.9
+initial = 0.60
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_60]
+method = secant
+r = 0.9
+initial = 0.60, 0.61
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_61]
+method = newton
+r = 0.9
+initial = 0.61
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_61]
+method = secant
+r = 0.9
+initial = 0.61, 0.62
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_62]
+method = newton
+r = 0.9
+initial = 0.62
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_62]
+method = secant
+r = 0.9
+initial = 0.62, 0.63
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_63]
+method = newton
+r = 0.9
+initial = 0.63
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_63]
+method = secant
+r = 0.9
+initial = 0.63, 0.64
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_64]
+method = newton
+r = 0.9
+initial = 0.64
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_64]
+method = secant
+r = 0.9
+initial = 0.64, 0.65
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_65]
+method = newton
+r = 0.9
+initial = 0.65
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_65]
+method = secant
+r = 0.9
+initial = 0.65, 0.66
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_66]
+method = newton
+r = 0.9
+initial = 0.66
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_66]
+method = secant
+r = 0.9
+initial = 0.66, 0.67
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_67]
+method = newton
+r = 0.9
+initial = 0.67
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_67]
+method = secant
+r = 0.9
+initial = 0.67, 0.68
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_68]
+method = newton
+r = 0.9
+initial = 0.68
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_68]
+method = secant
+r = 0.9
+initial = 0.68, 0.69
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_69]
+method = newton
+r = 0.9
+initial = 0.69
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_69]
+method = secant
+r = 0.9
+initial = 0.69, 0.70
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_70]
+method = newton
+r = 0.9
+initial = 0.70
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_70]
+method = secant
+r = 0.9
+initial = 0.70, 0.71
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_71]
+method = newton
+r = 0.9
+initial = 0.71
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_71]
+method = secant
+r = 0.9
+initial = 0.71, 0.72
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_72]
+method = newton
+r = 0.9
+initial = 0.72
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_72]
+method = secant
+r = 0.9
+initial = 0.72, 0.73
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_73]
+method = newton
+r = 0.9
+initial = 0.73
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_73]
+method = secant
+r = 0.9
+initial = 0.73, 0.74
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_74]
+method = newton
+r = 0.9
+initial = 0.74
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_74]
+method = secant
+r = 0.9
+initial = 0.74, 0.75
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_75]
+method = newton
+r = 0.9
+initial = 0.75
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_75]
+method = secant
+r = 0.9
+initial = 0.75, 0.76
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_76]
+method = newton
+r = 0.9
+initial = 0.76
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_76]
+method = secant
+r = 0.9
+initial = 0.76, 0.77
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_77]
+method = newton
+r = 0.9
+initial = 0.77
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_77]
+method = secant
+r = 0.9
+initial = 0.77, 0.78
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_78]
+method = newton
+r = 0.9
+initial = 0.78
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_78]
+method = secant
+r = 0.9
+initial = 0.78, 0.79
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_79]
+method = newton
+r = 0.9
+initial = 0.79
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_79]
+method = secant
+r = 0.9
+initial = 0.79, 0.80
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_80]
+method = newton
+r = 0.9
+initial = 0.80
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_80]
+method = secant
+r = 0.9
+initial = 0.80, 0.81
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_81]
+method = newton
+r = 0.9
+initial = 0.81
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_81]
+method = secant
+r = 0.9
+initial = 0.81, 0.82
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_82]
+method = newton
+r = 0.9
+initial = 0.82
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_82]
+method = secant
+r = 0.9
+initial = 0.82, 0.83
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_83]
+method = newton
+r = 0.9
+initial = 0.83
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_83]
+method = secant
+r = 0.9
+initial = 0.83, 0.84
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_84]
+method = newton
+r = 0.9
+initial = 0.84
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_84]
+method = secant
+r = 0.9
+initial = 0.84, 0.85
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_85]
+method = newton
+r = 0.9
+initial = 0.85
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_85]
+method = secant
+r = 0.9
+initial = 0.85, 0.86
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_86]
+method = newton
+r = 0.9
+initial = 0.86
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_86]
+method = secant
+r = 0.9
+initial = 0.86, 0.87
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_87]
+method = newton
+r = 0.9
+initial = 0.87
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_87]
+method = secant
+r = 0.9
+initial = 0.87, 0.88
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_88]
+method = newton
+r = 0.9
+initial = 0.88
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_88]
+method = secant
+r = 0.9
+initial = 0.88, 0.89
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_89]
+method = newton
+r = 0.9
+initial = 0.89
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_89]
+method = secant
+r = 0.9
+initial = 0.89, 0.90
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_90]
+method = newton
+r = 0.9
+initial = 0.90
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_90]
+method = secant
+r = 0.9
+initial = 0.90, 0.91
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_91]
+method = newton
+r = 0.9
+initial = 0.91
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_91]
+method = secant
+r = 0.9
+initial = 0.91, 0.92
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_92]
+method = newton
+r = 0.9
+initial = 0.92
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_92]
+method = secant
+r = 0.9
+initial = 0.92, 0.93
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_93]
+method = newton
+r = 0.9
+initial = 0.93
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_93]
+method = secant
+r = 0.9
+initial = 0.93, 0.94
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_94]
+method = newton
+r = 0.9
+initial = 0.94
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_94]
+method = secant
+r = 0.9
+initial = 0.94, 0.95
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_95]
+method = newton
+r = 0.9
+initial = 0.95
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_95]
+method = secant
+r = 0.9
+initial = 0.95, 0.96
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_96]
+method = newton
+r = 0.9
+initial = 0.96
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_96]
+method = secant
+r = 0.9
+initial = 0.96, 0.97
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_97]
+method = newton
+r = 0.9
+initial = 0.97
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_97]
+method = secant
+r = 0.9
+initial = 0.97, 0.98
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_98]
+method = newton
+r = 0.9
+initial = 0.98
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_98]
+method = secant
+r = 0.9
+initial = 0.98, 0.99
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_newton_99]
+method = newton
+r = 0.9
+initial = 0.99
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e2_secant_99]
+method = secant
+r = 0.9
+initial = 0.99, 1.00
+tol = 1e-12
+max_iter = 100
+stop = residual

@@ -1,0 +1,401 @@
+# E3: Residual (R) vs Step (S) at r = 0.9 and r = 1.0, tol = 1e-4..1e-12
+
+[e3_bisection_r0.9_residual_1e-4]
+method = bisection
+r = 0.9
+initial = 0.0, 0.3333333333333333
+tol = 1e-4
+max_iter = 200
+stop = residual
+
+[e3_newton_r0.9_residual_1e-4]
+method = newton
+r = 0.9
+initial = 0.0
+tol = 1e-4
+max_iter = 100
+stop = residual
+
+[e3_secant_r0.9_residual_1e-4]
+method = secant
+r = 0.9
+initial = 0.0, 0.1
+tol = 1e-4
+max_iter = 100
+stop = residual
+
+[e3_bisection_r0.9_step_1e-4]
+method = bisection
+r = 0.9
+initial = 0.0, 0.3333333333333333
+tol = 1e-4
+max_iter = 200
+stop = step
+
+[e3_newton_r0.9_step_1e-4]
+method = newton
+r = 0.9
+initial = 0.0
+tol = 1e-4
+max_iter = 100
+stop = step
+
+[e3_secant_r0.9_step_1e-4]
+method = secant
+r = 0.9
+initial = 0.0, 0.1
+tol = 1e-4
+max_iter = 100
+stop = step
+
+[e3_bisection_r0.9_residual_1e-6]
+method = bisection
+r = 0.9
+initial = 0.0, 0.3333333333333333
+tol = 1e-6
+max_iter = 200
+stop = residual
+
+[e3_newton_r0.9_residual_1e-6]
+method = newton
+r = 0.9
+initial = 0.0
+tol = 1e-6
+max_iter = 100
+stop = residual
+
+[e3_secant_r0.9_residual_1e-6]
+method = secant
+r = 0.9
+initial = 0.0, 0.1
+tol = 1e-6
+max_iter = 100
+stop = residual
+
+[e3_bisection_r0.9_step_1e-6]
+method = bisection
+r = 0.9
+initial = 0.0, 0.3333333333333333
+tol = 1e-6
+max_iter = 200
+stop = step
+
+[e3_newton_r0.9_step_1e-6]
+method = newton
+r = 0.9
+initial = 0.0
+tol = 1e-6
+max_iter = 100
+stop = step
+
+[e3_secant_r0.9_step_1e-6]
+method = secant
+r = 0.9
+initial = 0.0, 0.1
+tol = 1e-6
+max_iter = 100
+stop = step
+
+[e3_bisection_r0.9_residual_1e-8]
+method = bisection
+r = 0.9
+initial = 0.0, 0.3333333333333333
+tol = 1e-8
+max_iter = 200
+stop = residual
+
+[e3_newton_r0.9_residual_1e-8]
+method = newton
+r = 0.9
+initial = 0.0
+tol = 1e-8
+max_iter = 100
+stop = residual
+
+[e3_secant_r0.9_residual_1e-8]
+method = secant
+r = 0.9
+initial = 0.0, 0.1
+tol = 1e-8
+max_iter = 100
+stop = residual
+
+[e3_bisection_r0.9_step_1e-8]
+method = bisection
+r = 0.9
+initial = 0.0, 0.3333333333333333
+tol = 1e-8
+max_iter = 200
+stop = step
+
+[e3_newton_r0.9_step_1e-8]
+method = newton
+r = 0.9
+initial = 0.0
+tol = 1e-8
+max_iter = 100
+stop = step
+
+[e3_secant_r0.9_step_1e-8]
+method = secant
+r = 0.9
+initial = 0.0, 0.1
+tol = 1e-8
+max_iter = 100
+stop = step
+
+[e3_bisection_r0.9_residual_1e-10]
+method = bisection
+r = 0.9
+initial = 0.0, 0.3333333333333333
+tol = 1e-10
+max_iter = 200
+stop = residual
+
+[e3_newton_r0.9_residual_1e-10]
+method = newton
+r = 0.9
+initial = 0.0
+tol = 1e-10
+max_iter = 100
+stop = residual
+
+[e3_secant_r0.9_residual_1e-10]
+method = secant
+r = 0.9
+initial = 0.0, 0.1
+tol = 1e-10
+max_iter = 100
+stop = residual
+
+[e3_bisection_r0.9_step_1e-10]
+method = bisection
+r = 0.9
+initial = 0.0, 0.3333333333333333
+tol = 1e-10
+max_iter = 200
+stop = step
+
+[e3_newton_r0.9_step_1e-10]
+method = newton
+r = 0.9
+initial = 0.0
+tol = 1e-10
+max_iter = 100
+stop = step
+
+[e3_secant_r0.9_step_1e-10]
+method = secant
+r = 0.9
+initial = 0.0, 0.1
+tol = 1e-10
+max_iter = 100
+stop = step
+
+[e3_bisection_r0.9_residual_1e-12]
+method = bisection
+r = 0.9
+initial = 0.0, 0.3333333333333333
+tol = 1e-12
+max_iter = 200
+stop = residual
+
+[e3_newton_r0.9_residual_1e-12]
+method = newton
+r = 0.9
+initial = 0.0
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e3_secant_r0.9_residual_1e-12]
+method = secant
+r = 0.9
+initial = 0.0, 0.1
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e3_bisection_r0.9_step_1e-12]
+method = bisection
+r = 0.9
+initial = 0.0, 0.3333333333333333
+tol = 1e-12
+max_iter = 200
+stop = step
+
+[e3_newton_r0.9_step_1e-12]
+method = newton
+r = 0.9
+initial = 0.0
+tol = 1e-12
+max_iter = 100
+stop = step
+
+[e3_secant_r0.9_step_1e-12]
+method = secant
+r = 0.9
+initial = 0.0, 0.1
+tol = 1e-12
+max_iter = 100
+stop = step
+
+[e3_newton_r1_residual_1e-4]
+method = newton
+r = 1.0
+initial = 0.0
+tol = 1e-4
+max_iter = 100
+stop = residual
+
+[e3_secant_r1_residual_1e-4]
+method = secant
+r = 1.0
+initial = 0.0, 0.1
+tol = 1e-4
+max_iter = 100
+stop = residual
+
+[e3_newton_r1_step_1e-4]
+method = newton
+r = 1.0
+initial = 0.0
+tol = 1e-4
+max_iter = 100
+stop = step
+
+[e3_secant_r1_step_1e-4]
+method = secant
+r = 1.0
+initial = 0.0, 0.1
+tol = 1e-4
+max_iter = 100
+stop = step
+
+[e3_newton_r1_residual_1e-6]
+method = newton
+r = 1.0
+initial = 0.0
+tol = 1e-6
+max_iter = 100
+stop = residual
+
+[e3_secant_r1_residual_1e-6]
+method = secant
+r = 1.0
+initial = 0.0, 0.1
+tol = 1e-6
+max_iter = 100
+stop = residual
+
+[e3_newton_r1_step_1e-6]
+method = newton
+r = 1.0
+initial = 0.0
+tol = 1e-6
+max_iter = 100
+stop = step
+
+[e3_secant_r1_step_1e-6]
+method = secant
+r = 1.0
+initial = 0.0, 0.1
+tol = 1e-6
+max_iter = 100
+stop = step
+
+[e3_newton_r1_residual_1e-8]
+method = newton
+r = 1.0
+initial = 0.0
+tol = 1e-8
+max_iter = 100
+stop = residual
+
+[e3_secant_r1_residual_1e-8]
+method = secant
+r = 1.0
+initial = 0.0, 0.1
+tol = 1e-8
+max_iter = 100
+stop = residual
+
+[e3_newton_r1_step_1e-8]
+method = newton
+r = 1.0
+initial = 0.0
+tol = 1e-8
+max_iter = 100
+stop = step
+
+[e3_secant_r1_step_1e-8]
+method = secant
+r = 1.0
+initial = 0.0, 0.1
+tol = 1e-8
+max_iter = 100
+stop = step
+
+[e3_newton_r1_residual_1e-10]
+method = newton
+r = 1.0
+initial = 0.0
+tol = 1e-10
+max_iter = 100
+stop = residual
+
+[e3_secant_r1_residual_1e-10]
+method = secant
+r = 1.0
+initial = 0.0, 0.1
+tol = 1e-10
+max_iter = 100
+stop = residual
+
+[e3_newton_r1_step_1e-10]
+method = newton
+r = 1.0
+initial = 0.0
+tol = 1e-10
+max_iter = 100
+stop = step
+
+[e3_secant_r1_step_1e-10]
+method = secant
+r = 1.0
+initial = 0.0, 0.1
+tol = 1e-10
+max_iter = 100
+stop = step
+
+[e3_newton_r1_residual_1e-12]
+method = newton
+r = 1.0
+initial = 0.0
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e3_secant_r1_residual_1e-12]
+method = secant
+r = 1.0
+initial = 0.0, 0.1
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e3_newton_r1_step_1e-12]
+method = newton
+r = 1.0
+initial = 0.0
+tol = 1e-12
+max_iter = 100
+stop = step
+
+[e3_secant_r1_step_1e-12]
+method = secant
+r = 1.0
+initial = 0.0, 0.1
+tol = 1e-12
+max_iter = 100
+stop = step

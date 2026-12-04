@@ -1,34 +1,66 @@
-"""Run the MEMS benchmark on a text dataset."""
-
-import argparse
+import csv
+import sys
 from pathlib import Path
 
-from backend import solve_case
-from errors import ConfigParseError
-from frontend import parse_benchmark_file
+from objects import BenchmarkTest, Result
+from parser import parse_tests
+from solver import solve_all
 
-_EXAMPLE = Path(__file__).resolve().parent / "datasets" / "example.txt"
+CSV_FIELDS = (
+    "name",
+    "method",
+    "r",
+    "gamma",
+    "initial",
+    "stop",
+    "tol",
+    "iterations",
+    "f_evals",
+    "df_evals",
+    "root",
+    "residual",
+    "abs_error",
+    "status",
+    "branch",
+    "post_check",
+)
+
+
+def export_csv(tests: list[BenchmarkTest], results: list[Result], out_path: Path) -> None:
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with out_path.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.writer(fh)
+        writer.writerow(CSV_FIELDS)
+        for test, res in zip(tests, results, strict=True):
+            writer.writerow([
+                res.name,
+                res.method,
+                test.r,
+                1.0 - test.r,
+                test.initial,
+                test.stop,
+                test.tol,
+                res.iterations,
+                res.f_evals,
+                res.df_evals,
+                "" if res.root is None else res.root,
+                "" if res.residual is None else res.residual,
+                "" if res.abs_error is None else res.abs_error,
+                res.status,
+                res.branch or "",
+                res.post_check,
+            ])
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("dataset", nargs="?", type=Path, default=_EXAMPLE)
-    args = parser.parse_args()
-    try:
-        suite = parse_benchmark_file(args.dataset)
-    except (ConfigParseError, OSError) as exc:
-        parser.error(str(exc))
-
-    print("Case\tMethod\tStatus\tRoot\tResidual\tIterations\tf evals\tdf evals\tMessage")
-    for case in suite.cases:
-        result = solve_case(case)
-        root = "-" if result.root is None else f"{result.root:.12g}"
-        residual = "-" if result.residual is None else f"{result.residual:.6g}"
-        print(
-            f"{result.case_id}\t{result.method}\t{result.status}\t{root}\t{residual}\t"
-            f"{result.iterations}\t{result.function_evals}\t{result.derivative_evals}\t"
-            f"{result.message}"
-        )
+    paths = [Path(arg) for arg in sys.argv[1:]] or [Path("tests.txt")]
+    for path in paths:
+        tests = parse_tests(path)
+        results = solve_all(tests)
+        out_csv = Path("results") / f"{path.stem}.csv"
+        export_csv(tests, results, out_csv)
+        ok = sum(res.converged for res in results)
+        print(f"{path} -> {out_csv} ({ok}/{len(results)} converged)")
 
 
 if __name__ == "__main__":
