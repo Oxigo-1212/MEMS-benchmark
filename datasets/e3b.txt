@@ -1,0 +1,961 @@
+# E3b: residual (R) vs step (S) for gamma = 1e-1..1e-10, tol in {1e-8, 1e-12}; starting points as in E1
+
+[e3b_bisection_g1e-1_residual_1e-08]
+method = bisection
+r = 0.9
+initial = 0.0, 0.3333333333333333
+tol = 1e-08
+max_iter = 200
+stop = residual
+
+[e3b_bisection_g1e-1_step_1e-08]
+method = bisection
+r = 0.9
+initial = 0.0, 0.3333333333333333
+tol = 1e-08
+max_iter = 200
+stop = step
+
+[e3b_newton_g1e-1_residual_1e-08]
+method = newton
+r = 0.9
+initial = 0.0
+tol = 1e-08
+max_iter = 100
+stop = residual
+
+[e3b_newton_g1e-1_step_1e-08]
+method = newton
+r = 0.9
+initial = 0.0
+tol = 1e-08
+max_iter = 100
+stop = step
+
+[e3b_secant_g1e-1_residual_1e-08]
+method = secant
+r = 0.9
+initial = 0.0, 0.1
+tol = 1e-08
+max_iter = 100
+stop = residual
+
+[e3b_secant_g1e-1_step_1e-08]
+method = secant
+r = 0.9
+initial = 0.0, 0.1
+tol = 1e-08
+max_iter = 100
+stop = step
+
+[e3b_bisection_g1e-2_residual_1e-08]
+method = bisection
+r = 0.99
+initial = 0.0, 0.3333333333333333
+tol = 1e-08
+max_iter = 200
+stop = residual
+
+[e3b_bisection_g1e-2_step_1e-08]
+method = bisection
+r = 0.99
+initial = 0.0, 0.3333333333333333
+tol = 1e-08
+max_iter = 200
+stop = step
+
+[e3b_newton_g1e-2_residual_1e-08]
+method = newton
+r = 0.99
+initial = 0.0
+tol = 1e-08
+max_iter = 100
+stop = residual
+
+[e3b_newton_g1e-2_step_1e-08]
+method = newton
+r = 0.99
+initial = 0.0
+tol = 1e-08
+max_iter = 100
+stop = step
+
+[e3b_secant_g1e-2_residual_1e-08]
+method = secant
+r = 0.99
+initial = 0.0, 0.1
+tol = 1e-08
+max_iter = 100
+stop = residual
+
+[e3b_secant_g1e-2_step_1e-08]
+method = secant
+r = 0.99
+initial = 0.0, 0.1
+tol = 1e-08
+max_iter = 100
+stop = step
+
+[e3b_bisection_g1e-3_residual_1e-08]
+method = bisection
+r = 0.999
+initial = 0.0, 0.3333333333333333
+tol = 1e-08
+max_iter = 200
+stop = residual
+
+[e3b_bisection_g1e-3_step_1e-08]
+method = bisection
+r = 0.999
+initial = 0.0, 0.3333333333333333
+tol = 1e-08
+max_iter = 200
+stop = step
+
+[e3b_newton_g1e-3_residual_1e-08]
+method = newton
+r = 0.999
+initial = 0.0
+tol = 1e-08
+max_iter = 100
+stop = residual
+
+[e3b_newton_g1e-3_step_1e-08]
+method = newton
+r = 0.999
+initial = 0.0
+tol = 1e-08
+max_iter = 100
+stop = step
+
+[e3b_secant_g1e-3_residual_1e-08]
+method = secant
+r = 0.999
+initial = 0.0, 0.1
+tol = 1e-08
+max_iter = 100
+stop = residual
+
+[e3b_secant_g1e-3_step_1e-08]
+method = secant
+r = 0.999
+initial = 0.0, 0.1
+tol = 1e-08
+max_iter = 100
+stop = step
+
+[e3b_bisection_g1e-4_residual_1e-08]
+method = bisection
+r = 0.9999
+initial = 0.0, 0.3333333333333333
+tol = 1e-08
+max_iter = 200
+stop = residual
+
+[e3b_bisection_g1e-4_step_1e-08]
+method = bisection
+r = 0.9999
+initial = 0.0, 0.3333333333333333
+tol = 1e-08
+max_iter = 200
+stop = step
+
+[e3b_newton_g1e-4_residual_1e-08]
+method = newton
+r = 0.9999
+initial = 0.0
+tol = 1e-08
+max_iter = 100
+stop = residual
+
+[e3b_newton_g1e-4_step_1e-08]
+method = newton
+r = 0.9999
+initial = 0.0
+tol = 1e-08
+max_iter = 100
+stop = step
+
+[e3b_secant_g1e-4_residual_1e-08]
+method = secant
+r = 0.9999
+initial = 0.0, 0.1
+tol = 1e-08
+max_iter = 100
+stop = residual
+
+[e3b_secant_g1e-4_step_1e-08]
+method = secant
+r = 0.9999
+initial = 0.0, 0.1
+tol = 1e-08
+max_iter = 100
+stop = step
+
+[e3b_bisection_g1e-5_residual_1e-08]
+method = bisection
+r = 0.99999
+initial = 0.0, 0.3333333333333333
+tol = 1e-08
+max_iter = 200
+stop = residual
+
+[e3b_bisection_g1e-5_step_1e-08]
+method = bisection
+r = 0.99999
+initial = 0.0, 0.3333333333333333
+tol = 1e-08
+max_iter = 200
+stop = step
+
+[e3b_newton_g1e-5_residual_1e-08]
+method = newton
+r = 0.99999
+initial = 0.0
+tol = 1e-08
+max_iter = 100
+stop = residual
+
+[e3b_newton_g1e-5_step_1e-08]
+method = newton
+r = 0.99999
+initial = 0.0
+tol = 1e-08
+max_iter = 100
+stop = step
+
+[e3b_secant_g1e-5_residual_1e-08]
+method = secant
+r = 0.99999
+initial = 0.0, 0.1
+tol = 1e-08
+max_iter = 100
+stop = residual
+
+[e3b_secant_g1e-5_step_1e-08]
+method = secant
+r = 0.99999
+initial = 0.0, 0.1
+tol = 1e-08
+max_iter = 100
+stop = step
+
+[e3b_bisection_g1e-6_residual_1e-08]
+method = bisection
+r = 0.999999
+initial = 0.0, 0.3333333333333333
+tol = 1e-08
+max_iter = 200
+stop = residual
+
+[e3b_bisection_g1e-6_step_1e-08]
+method = bisection
+r = 0.999999
+initial = 0.0, 0.3333333333333333
+tol = 1e-08
+max_iter = 200
+stop = step
+
+[e3b_newton_g1e-6_residual_1e-08]
+method = newton
+r = 0.999999
+initial = 0.0
+tol = 1e-08
+max_iter = 100
+stop = residual
+
+[e3b_newton_g1e-6_step_1e-08]
+method = newton
+r = 0.999999
+initial = 0.0
+tol = 1e-08
+max_iter = 100
+stop = step
+
+[e3b_secant_g1e-6_residual_1e-08]
+method = secant
+r = 0.999999
+initial = 0.0, 0.1
+tol = 1e-08
+max_iter = 100
+stop = residual
+
+[e3b_secant_g1e-6_step_1e-08]
+method = secant
+r = 0.999999
+initial = 0.0, 0.1
+tol = 1e-08
+max_iter = 100
+stop = step
+
+[e3b_bisection_g1e-7_residual_1e-08]
+method = bisection
+r = 0.9999999
+initial = 0.0, 0.3333333333333333
+tol = 1e-08
+max_iter = 200
+stop = residual
+
+[e3b_bisection_g1e-7_step_1e-08]
+method = bisection
+r = 0.9999999
+initial = 0.0, 0.3333333333333333
+tol = 1e-08
+max_iter = 200
+stop = step
+
+[e3b_newton_g1e-7_residual_1e-08]
+method = newton
+r = 0.9999999
+initial = 0.0
+tol = 1e-08
+max_iter = 100
+stop = residual
+
+[e3b_newton_g1e-7_step_1e-08]
+method = newton
+r = 0.9999999
+initial = 0.0
+tol = 1e-08
+max_iter = 100
+stop = step
+
+[e3b_secant_g1e-7_residual_1e-08]
+method = secant
+r = 0.9999999
+initial = 0.0, 0.1
+tol = 1e-08
+max_iter = 100
+stop = residual
+
+[e3b_secant_g1e-7_step_1e-08]
+method = secant
+r = 0.9999999
+initial = 0.0, 0.1
+tol = 1e-08
+max_iter = 100
+stop = step
+
+[e3b_bisection_g1e-8_residual_1e-08]
+method = bisection
+r = 0.99999999
+initial = 0.0, 0.3333333333333333
+tol = 1e-08
+max_iter = 200
+stop = residual
+
+[e3b_bisection_g1e-8_step_1e-08]
+method = bisection
+r = 0.99999999
+initial = 0.0, 0.3333333333333333
+tol = 1e-08
+max_iter = 200
+stop = step
+
+[e3b_newton_g1e-8_residual_1e-08]
+method = newton
+r = 0.99999999
+initial = 0.0
+tol = 1e-08
+max_iter = 100
+stop = residual
+
+[e3b_newton_g1e-8_step_1e-08]
+method = newton
+r = 0.99999999
+initial = 0.0
+tol = 1e-08
+max_iter = 100
+stop = step
+
+[e3b_secant_g1e-8_residual_1e-08]
+method = secant
+r = 0.99999999
+initial = 0.0, 0.1
+tol = 1e-08
+max_iter = 100
+stop = residual
+
+[e3b_secant_g1e-8_step_1e-08]
+method = secant
+r = 0.99999999
+initial = 0.0, 0.1
+tol = 1e-08
+max_iter = 100
+stop = step
+
+[e3b_bisection_g1e-9_residual_1e-08]
+method = bisection
+r = 0.999999999
+initial = 0.0, 0.3333333333333333
+tol = 1e-08
+max_iter = 200
+stop = residual
+
+[e3b_bisection_g1e-9_step_1e-08]
+method = bisection
+r = 0.999999999
+initial = 0.0, 0.3333333333333333
+tol = 1e-08
+max_iter = 200
+stop = step
+
+[e3b_newton_g1e-9_residual_1e-08]
+method = newton
+r = 0.999999999
+initial = 0.0
+tol = 1e-08
+max_iter = 100
+stop = residual
+
+[e3b_newton_g1e-9_step_1e-08]
+method = newton
+r = 0.999999999
+initial = 0.0
+tol = 1e-08
+max_iter = 100
+stop = step
+
+[e3b_secant_g1e-9_residual_1e-08]
+method = secant
+r = 0.999999999
+initial = 0.0, 0.1
+tol = 1e-08
+max_iter = 100
+stop = residual
+
+[e3b_secant_g1e-9_step_1e-08]
+method = secant
+r = 0.999999999
+initial = 0.0, 0.1
+tol = 1e-08
+max_iter = 100
+stop = step
+
+[e3b_bisection_g1e-10_residual_1e-08]
+method = bisection
+r = 0.9999999999
+initial = 0.0, 0.3333333333333333
+tol = 1e-08
+max_iter = 200
+stop = residual
+
+[e3b_bisection_g1e-10_step_1e-08]
+method = bisection
+r = 0.9999999999
+initial = 0.0, 0.3333333333333333
+tol = 1e-08
+max_iter = 200
+stop = step
+
+[e3b_newton_g1e-10_residual_1e-08]
+method = newton
+r = 0.9999999999
+initial = 0.0
+tol = 1e-08
+max_iter = 100
+stop = residual
+
+[e3b_newton_g1e-10_step_1e-08]
+method = newton
+r = 0.9999999999
+initial = 0.0
+tol = 1e-08
+max_iter = 100
+stop = step
+
+[e3b_secant_g1e-10_residual_1e-08]
+method = secant
+r = 0.9999999999
+initial = 0.0, 0.1
+tol = 1e-08
+max_iter = 100
+stop = residual
+
+[e3b_secant_g1e-10_step_1e-08]
+method = secant
+r = 0.9999999999
+initial = 0.0, 0.1
+tol = 1e-08
+max_iter = 100
+stop = step
+
+[e3b_bisection_g1e-1_residual_1e-12]
+method = bisection
+r = 0.9
+initial = 0.0, 0.3333333333333333
+tol = 1e-12
+max_iter = 200
+stop = residual
+
+[e3b_bisection_g1e-1_step_1e-12]
+method = bisection
+r = 0.9
+initial = 0.0, 0.3333333333333333
+tol = 1e-12
+max_iter = 200
+stop = step
+
+[e3b_newton_g1e-1_residual_1e-12]
+method = newton
+r = 0.9
+initial = 0.0
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e3b_newton_g1e-1_step_1e-12]
+method = newton
+r = 0.9
+initial = 0.0
+tol = 1e-12
+max_iter = 100
+stop = step
+
+[e3b_secant_g1e-1_residual_1e-12]
+method = secant
+r = 0.9
+initial = 0.0, 0.1
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e3b_secant_g1e-1_step_1e-12]
+method = secant
+r = 0.9
+initial = 0.0, 0.1
+tol = 1e-12
+max_iter = 100
+stop = step
+
+[e3b_bisection_g1e-2_residual_1e-12]
+method = bisection
+r = 0.99
+initial = 0.0, 0.3333333333333333
+tol = 1e-12
+max_iter = 200
+stop = residual
+
+[e3b_bisection_g1e-2_step_1e-12]
+method = bisection
+r = 0.99
+initial = 0.0, 0.3333333333333333
+tol = 1e-12
+max_iter = 200
+stop = step
+
+[e3b_newton_g1e-2_residual_1e-12]
+method = newton
+r = 0.99
+initial = 0.0
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e3b_newton_g1e-2_step_1e-12]
+method = newton
+r = 0.99
+initial = 0.0
+tol = 1e-12
+max_iter = 100
+stop = step
+
+[e3b_secant_g1e-2_residual_1e-12]
+method = secant
+r = 0.99
+initial = 0.0, 0.1
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e3b_secant_g1e-2_step_1e-12]
+method = secant
+r = 0.99
+initial = 0.0, 0.1
+tol = 1e-12
+max_iter = 100
+stop = step
+
+[e3b_bisection_g1e-3_residual_1e-12]
+method = bisection
+r = 0.999
+initial = 0.0, 0.3333333333333333
+tol = 1e-12
+max_iter = 200
+stop = residual
+
+[e3b_bisection_g1e-3_step_1e-12]
+method = bisection
+r = 0.999
+initial = 0.0, 0.3333333333333333
+tol = 1e-12
+max_iter = 200
+stop = step
+
+[e3b_newton_g1e-3_residual_1e-12]
+method = newton
+r = 0.999
+initial = 0.0
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e3b_newton_g1e-3_step_1e-12]
+method = newton
+r = 0.999
+initial = 0.0
+tol = 1e-12
+max_iter = 100
+stop = step
+
+[e3b_secant_g1e-3_residual_1e-12]
+method = secant
+r = 0.999
+initial = 0.0, 0.1
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e3b_secant_g1e-3_step_1e-12]
+method = secant
+r = 0.999
+initial = 0.0, 0.1
+tol = 1e-12
+max_iter = 100
+stop = step
+
+[e3b_bisection_g1e-4_residual_1e-12]
+method = bisection
+r = 0.9999
+initial = 0.0, 0.3333333333333333
+tol = 1e-12
+max_iter = 200
+stop = residual
+
+[e3b_bisection_g1e-4_step_1e-12]
+method = bisection
+r = 0.9999
+initial = 0.0, 0.3333333333333333
+tol = 1e-12
+max_iter = 200
+stop = step
+
+[e3b_newton_g1e-4_residual_1e-12]
+method = newton
+r = 0.9999
+initial = 0.0
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e3b_newton_g1e-4_step_1e-12]
+method = newton
+r = 0.9999
+initial = 0.0
+tol = 1e-12
+max_iter = 100
+stop = step
+
+[e3b_secant_g1e-4_residual_1e-12]
+method = secant
+r = 0.9999
+initial = 0.0, 0.1
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e3b_secant_g1e-4_step_1e-12]
+method = secant
+r = 0.9999
+initial = 0.0, 0.1
+tol = 1e-12
+max_iter = 100
+stop = step
+
+[e3b_bisection_g1e-5_residual_1e-12]
+method = bisection
+r = 0.99999
+initial = 0.0, 0.3333333333333333
+tol = 1e-12
+max_iter = 200
+stop = residual
+
+[e3b_bisection_g1e-5_step_1e-12]
+method = bisection
+r = 0.99999
+initial = 0.0, 0.3333333333333333
+tol = 1e-12
+max_iter = 200
+stop = step
+
+[e3b_newton_g1e-5_residual_1e-12]
+method = newton
+r = 0.99999
+initial = 0.0
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e3b_newton_g1e-5_step_1e-12]
+method = newton
+r = 0.99999
+initial = 0.0
+tol = 1e-12
+max_iter = 100
+stop = step
+
+[e3b_secant_g1e-5_residual_1e-12]
+method = secant
+r = 0.99999
+initial = 0.0, 0.1
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e3b_secant_g1e-5_step_1e-12]
+method = secant
+r = 0.99999
+initial = 0.0, 0.1
+tol = 1e-12
+max_iter = 100
+stop = step
+
+[e3b_bisection_g1e-6_residual_1e-12]
+method = bisection
+r = 0.999999
+initial = 0.0, 0.3333333333333333
+tol = 1e-12
+max_iter = 200
+stop = residual
+
+[e3b_bisection_g1e-6_step_1e-12]
+method = bisection
+r = 0.999999
+initial = 0.0, 0.3333333333333333
+tol = 1e-12
+max_iter = 200
+stop = step
+
+[e3b_newton_g1e-6_residual_1e-12]
+method = newton
+r = 0.999999
+initial = 0.0
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e3b_newton_g1e-6_step_1e-12]
+method = newton
+r = 0.999999
+initial = 0.0
+tol = 1e-12
+max_iter = 100
+stop = step
+
+[e3b_secant_g1e-6_residual_1e-12]
+method = secant
+r = 0.999999
+initial = 0.0, 0.1
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e3b_secant_g1e-6_step_1e-12]
+method = secant
+r = 0.999999
+initial = 0.0, 0.1
+tol = 1e-12
+max_iter = 100
+stop = step
+
+[e3b_bisection_g1e-7_residual_1e-12]
+method = bisection
+r = 0.9999999
+initial = 0.0, 0.3333333333333333
+tol = 1e-12
+max_iter = 200
+stop = residual
+
+[e3b_bisection_g1e-7_step_1e-12]
+method = bisection
+r = 0.9999999
+initial = 0.0, 0.3333333333333333
+tol = 1e-12
+max_iter = 200
+stop = step
+
+[e3b_newton_g1e-7_residual_1e-12]
+method = newton
+r = 0.9999999
+initial = 0.0
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e3b_newton_g1e-7_step_1e-12]
+method = newton
+r = 0.9999999
+initial = 0.0
+tol = 1e-12
+max_iter = 100
+stop = step
+
+[e3b_secant_g1e-7_residual_1e-12]
+method = secant
+r = 0.9999999
+initial = 0.0, 0.1
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e3b_secant_g1e-7_step_1e-12]
+method = secant
+r = 0.9999999
+initial = 0.0, 0.1
+tol = 1e-12
+max_iter = 100
+stop = step
+
+[e3b_bisection_g1e-8_residual_1e-12]
+method = bisection
+r = 0.99999999
+initial = 0.0, 0.3333333333333333
+tol = 1e-12
+max_iter = 200
+stop = residual
+
+[e3b_bisection_g1e-8_step_1e-12]
+method = bisection
+r = 0.99999999
+initial = 0.0, 0.3333333333333333
+tol = 1e-12
+max_iter = 200
+stop = step
+
+[e3b_newton_g1e-8_residual_1e-12]
+method = newton
+r = 0.99999999
+initial = 0.0
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e3b_newton_g1e-8_step_1e-12]
+method = newton
+r = 0.99999999
+initial = 0.0
+tol = 1e-12
+max_iter = 100
+stop = step
+
+[e3b_secant_g1e-8_residual_1e-12]
+method = secant
+r = 0.99999999
+initial = 0.0, 0.1
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e3b_secant_g1e-8_step_1e-12]
+method = secant
+r = 0.99999999
+initial = 0.0, 0.1
+tol = 1e-12
+max_iter = 100
+stop = step
+
+[e3b_bisection_g1e-9_residual_1e-12]
+method = bisection
+r = 0.999999999
+initial = 0.0, 0.3333333333333333
+tol = 1e-12
+max_iter = 200
+stop = residual
+
+[e3b_bisection_g1e-9_step_1e-12]
+method = bisection
+r = 0.999999999
+initial = 0.0, 0.3333333333333333
+tol = 1e-12
+max_iter = 200
+stop = step
+
+[e3b_newton_g1e-9_residual_1e-12]
+method = newton
+r = 0.999999999
+initial = 0.0
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e3b_newton_g1e-9_step_1e-12]
+method = newton
+r = 0.999999999
+initial = 0.0
+tol = 1e-12
+max_iter = 100
+stop = step
+
+[e3b_secant_g1e-9_residual_1e-12]
+method = secant
+r = 0.999999999
+initial = 0.0, 0.1
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e3b_secant_g1e-9_step_1e-12]
+method = secant
+r = 0.999999999
+initial = 0.0, 0.1
+tol = 1e-12
+max_iter = 100
+stop = step
+
+[e3b_bisection_g1e-10_residual_1e-12]
+method = bisection
+r = 0.9999999999
+initial = 0.0, 0.3333333333333333
+tol = 1e-12
+max_iter = 200
+stop = residual
+
+[e3b_bisection_g1e-10_step_1e-12]
+method = bisection
+r = 0.9999999999
+initial = 0.0, 0.3333333333333333
+tol = 1e-12
+max_iter = 200
+stop = step
+
+[e3b_newton_g1e-10_residual_1e-12]
+method = newton
+r = 0.9999999999
+initial = 0.0
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e3b_newton_g1e-10_step_1e-12]
+method = newton
+r = 0.9999999999
+initial = 0.0
+tol = 1e-12
+max_iter = 100
+stop = step
+
+[e3b_secant_g1e-10_residual_1e-12]
+method = secant
+r = 0.9999999999
+initial = 0.0, 0.1
+tol = 1e-12
+max_iter = 100
+stop = residual
+
+[e3b_secant_g1e-10_step_1e-12]
+method = secant
+r = 0.9999999999
+initial = 0.0, 0.1
+tol = 1e-12
+max_iter = 100
+stop = step

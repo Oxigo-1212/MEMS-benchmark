@@ -1,0 +1,20 @@
+[newton_basic]
+method = newton
+r = 0.9
+initial = 0.1
+tol = 1e-10
+max_iter = 100
+
+[secant_basic]
+method = secant
+r = 0.9
+initial = 0.1, 0.25
+tol = 1e-10
+max_iter = 100
+
+[bisection_basic]
+method = bisection
+r = 0.9
+initial = 0.0, 0.33
+tol = 1e-10
+max_iter = 100
