@@ -32,6 +32,7 @@ def run_test(test: BenchmarkTest, *, verbose: bool = False) -> Result:
     history: list[float] = []
     u: float | None = None
     fu: float | None = None
+    last_step: float | None = None
     iterations = 0
     status = "max_iter"
 
@@ -50,11 +51,14 @@ def run_test(test: BenchmarkTest, *, verbose: bool = False) -> Result:
         history.append(u)
         if step is not None:
             iterations += 1
+            last_step = step
             if verbose:
                 print(f"  [{test.name}] iter {iterations:3d}: u={u:.12g}  f(u)={fu:.3e}  step={step:.3e}")
 
+        # Only bisection stops when f(c_n) is exactly 0. For Newton/secant, f(u_n) == 0 gives
+        # u_{n+1} = u_n, so (S) is satisfied at the next iteration (report, section 4).
         converged = (
-            fu == 0.0
+            (test.method == "bisection" and fu == 0.0)
             or (test.stop == "residual" and abs(fu) <= test.tol)
             or (test.stop == "step" and step is not None and step <= test.tol)
         )
@@ -77,6 +81,7 @@ def run_test(test: BenchmarkTest, *, verbose: bool = False) -> Result:
         abs_error=problem.true_error(u),
         branch=problem.classify_branch(u, status),
         post_check=problem.post_check(u),
+        last_step=last_step,
     )
 
 

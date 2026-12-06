@@ -1,4 +1,4 @@
-"""19 unit tests verifying Section 3 analytical claims and Section 5 solver conventions."""
+"""22 unit tests verifying Section 3 analytical claims and Section 5 solver conventions."""
 
 import math
 from pathlib import Path
@@ -186,3 +186,30 @@ def test_parser_reads_stop_mode_and_tests_txt(tmp_path: Path) -> None:
     assert len(parsed) == 1
     assert parsed[0].stop == "residual"
     assert len(parse_tests(Path(__file__).resolve().parent.parent / "tests.txt")) == 3
+
+
+# --- Group 3: Conventions used for the report tables --------------------------
+
+
+def test_newton_and_secant_do_not_stop_on_exact_zero_residual() -> None:
+    # At gamma = 1e-1, f(u_6) rounds to exactly 0; Newton then takes a zero step and stops by (S) at n = 7.
+    res = run_test(BenchmarkTest("n", "newton", 0.9, 0.0, 1e-12, 100, "step"))
+    assert res.status == "converged"
+    assert res.iterations == 7
+    assert res.residual == 0.0 and res.last_step == 0.0
+
+
+def test_error_at_pull_in_measured_against_float64_left_root() -> None:
+    p = Problem(1.0)
+    left = float(p.float64_left_root_at_pull_in())
+    assert 2.8e-9 < 1.0 / 3.0 - left < 3.0e-9
+    assert p.true_error(left) < 1e-16  # only the rounding of the root itself
+
+
+def test_last_step_is_the_stopping_quantity() -> None:
+    newton_res, bisection_res = solve_all([
+        BenchmarkTest("s", "secant", 0.9, (0.0, 0.1), 1e-12, 100, "step"),
+        BenchmarkTest("b", "bisection", 0.9, (0.0, 1.0 / 3.0), 1e-12, 200, "step"),
+    ])
+    assert newton_res.last_step is not None and newton_res.last_step <= 1e-12
+    assert bisection_res.last_step is not None and bisection_res.last_step <= 1e-12

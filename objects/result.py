@@ -19,6 +19,7 @@ class Result:
     abs_error: float | None = None
     branch: str | None = None
     post_check: bool = False
+    last_step: float | None = None  # stopping quantity seen at the last iteration: |u_n - u_{n-1}| (bisection: half-width)
 
     @property
     def converged(self) -> bool:

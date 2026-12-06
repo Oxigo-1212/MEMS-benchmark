@@ -62,12 +62,22 @@ class Problem:
         target = refs["stable"] if refs["stable"] is not None else refs["critical"]
         return float(target) if target is not None else None
 
+    def float64_left_root_at_pull_in(self) -> mp.mpf:
+        """At r = 1 the float64 alpha is 4/27 - 8.2e-18, so the solvers actually face two simple
+        roots 1/3 -+ 2.9e-9 instead of the double root 1/3. Errors are measured against the left one."""
+        with mp.workdps(50):
+            alpha_mp = mp.mpf(self.alpha)
+            roots = mp.polyroots([-alpha_mp, mp.mpf(1), mp.mpf(-2), mp.mpf(1)], asc=True, maxsteps=200, extraprec=300)
+            return min(mp.re(z) for z in roots if abs(mp.im(z)) < mp.mpf("1e-30") and 0 <= mp.re(z) < mp.mpf(1) / 3)
+
     def true_error(self, u: float | None) -> float | None:
-        """Return 50-digit |u - u*| against the target root (u_s or 1/3), or None."""
+        """Return 50-digit |u - u*| against the target root (u_s; at r = 1 the float64 left root), or None."""
         if u is None or not math.isfinite(u):
             return None
         refs = self.reference_roots()
         target = refs["stable"] if refs["stable"] is not None else refs["critical"]
+        if self.r == 1.0:
+            target = self.float64_left_root_at_pull_in()
         if target is None:
             return None
         with mp.workdps(50):
