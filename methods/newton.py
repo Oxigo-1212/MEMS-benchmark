@@ -11,10 +11,12 @@ def newton(
     f: Callable[[float], float],
     df: Callable[[float], float],
 ) -> Generator[tuple[float, float, float | None], None, str]:
-    if not isinstance(initial, float) or not math.isfinite(initial):
+    if isinstance(initial, bool) or not isinstance(initial, (int, float)) or not math.isfinite(initial):
         return "nonfinite"
-    u = initial
+    u = float(initial)
     fu = f(u)
+    if not math.isfinite(fu):
+        return "nonfinite"
     yield u, fu, None
 
     while True:
@@ -27,5 +29,7 @@ def newton(
         if not math.isfinite(u_next):
             return "nonfinite"
         f_next = f(u_next)
+        if not math.isfinite(f_next):
+            return "nonfinite"
         yield u_next, f_next, abs(u_next - u)
         u, fu = u_next, f_next

@@ -69,8 +69,10 @@ def e1() -> list[str]:
                    f"| {cell(f'e1_secant_{g}')} | {sci(s['last_step'])} | {sci(s['residual'])} | {err(f'e1_secant_{g}')} |")
     for tag, nn, ss in (("r = 1", "e1_newton_r1", "e1_secant_r1"), ("r = 1.01", "e1_newton_r1.01_100", "e1_secant_r1.01_100")):
         n, s = rows[nn], rows[ss]
-        out.append(f"| {tag} | - | - | {cell(nn)} | {sci(n['last_step'])} | {sci(n['residual'])} | {err(nn) if tag == 'r = 1' else '-'} "
-                   f"| {cell(ss)} {s['status']} | {sci(s['last_step'])} | {sci(s['residual'])} | {err(ss) if tag == 'r = 1' else '-'} |")
+        n_cell = cell(nn) if n["status"] == "converged" else f"{cell(nn)} {n['status']}"
+        s_cell = cell(ss) if s["status"] == "converged" else f"{cell(ss)} {s['status']}"
+        out.append(f"| {tag} | - | - | {n_cell} | {sci(n['last_step'])} | {sci(n['residual'])} | {err(nn) if tag == 'r = 1' else '-'} "
+                   f"| {s_cell} | {sci(s['last_step'])} | {sci(s['residual'])} | {err(ss) if tag == 'r = 1' else '-'} |")
     # f' at the float64 left root at r = 1 (footnote of Table 2)
     left = float(Problem(1.0).float64_left_root_at_pull_in())
     out += ["", f"f'(u*) tại nghiệm trái của bài toán float64 (r = 1): {Problem(1.0).derivative(left):.2g}"]
@@ -212,7 +214,10 @@ def e2_secant_h() -> list[str]:
            "| h | -> u_s | -> u_u | -> u_out | không hội tụ |", "| :-- | :-: | :-: | :-: | :-: |"]
     groups: dict[str, list[dict[str, str]]] = {}
     for row in rows:
-        groups.setdefault(re.match(r"e2h_secant_h([^_]+)_", row["name"]).group(1), []).append(row)
+        match = re.match(r"e2h_secant_h([^_]+)_", row["name"])
+        if match is None:
+            raise ValueError(f"Unexpected e2h row name format: {row['name']!r}")
+        groups.setdefault(match.group(1), []).append(row)
     for h, sel in groups.items():
         # a run that did not converge counts as "không hội tụ" even if it stopped outside [0, 1)
         c = Counter(row["branch"] if row["status"] == "converged" else "unresolved" for row in sel)
@@ -263,8 +268,12 @@ def e3b() -> list[str]:
     out.append(f"- tau = 1e-8, (R): sai số lớn nhất {max(float(row['abs_error']) for row in tau8):.1e}")
     for method in ("bisection", "newton", "secant"):
         for stop in ("residual", "step"):
-            n = [int(row["iterations"]) for row in rows
-                 if row["method"] == method and row["stop"] == stop and float(row["tol"]) == 1e-12]
+            matched = sorted(
+                (row for row in rows if row["method"] == method and row["stop"] == stop and float(row["tol"]) == 1e-12),
+                key=lambda row: float(row["gamma"]),
+                reverse=True,
+            )
+            n = [int(row["iterations"]) for row in matched]
             out.append(f"- tau = 1e-12, {method} ({'R' if stop == 'residual' else 'S'}): {n[0]} -> {n[-1]} bước "
                        f"(trung bình {(n[-1] - n[0]) / 9:+.2f} mỗi khi gamma giảm 10 lần)")
     return out

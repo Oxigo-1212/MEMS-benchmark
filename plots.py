@@ -22,8 +22,6 @@ BLUE, ORANGE, GREEN, PURPLE, GREY = "#2a78d6", "#eb6834", "#1baf7a", "#6250d6", 
 COLOR = {"bisection": BLUE, "newton": ORANGE, "secant": GREEN}
 NAME = {"bisection": "Chia đôi", "newton": "Newton", "secant": "Dây cung"}
 BRANCH_COLOR = {"stable": BLUE, "unstable": ORANGE, "outside_domain": PURPLE, "unresolved": GREY, "critical": "#000000"}
-BRANCH_LABEL = {"stable": "ổn định $u_s = 0.218$", "unstable": "không ổn định $u_u = 0.464$",
-                "outside_domain": r"ngoài miền $u_{\mathrm{out}} = 1.318$", "unresolved": "không hội tụ", "critical": "tới hạn"}
 
 plt.rcParams.update({
     "figure.dpi": 150, "savefig.dpi": 200, "savefig.bbox": "tight",
@@ -124,6 +122,17 @@ def fig_roots_vs_r() -> None:
     save(fig, "nghiem_theo_r")
 
 
+def _branch_labels_r09() -> dict[str, str]:
+    roots = {kind: u for u, kind in real_roots(0.9)}
+    return {
+        "stable": f"ổn định $u_s = {roots['stable']:.3f}$",
+        "unstable": f"không ổn định $u_u = {roots['unstable']:.3f}$",
+        "outside_domain": rf"ngoài miền $u_{{\mathrm{{out}}}} = {roots['outside_domain']:.3f}$",
+        "unresolved": "không hội tụ",
+        "critical": "tới hạn",
+    }
+
+
 # --- Hình 4: E1 error history ----------------------------------------------------------------
 
 
@@ -135,8 +144,8 @@ def fig_e1_history() -> None:
             r = 1.0 - gamma
             res = run_test(BenchmarkTest(f"hist_{method}_{gamma}", method, r, initial, 1e-12, 100, "step"))
             p = Problem(r)
-            history = ([initial[0]] if isinstance(initial, tuple) else []) + list(res.history)
-            errors = [max(p.true_error(u), 1e-17) for u in history]
+            # res.history has length iterations + 1 (index 0 is the starting iterate, index n is iteration n).
+            errors = [max(p.true_error(u), 1e-17) for u in res.history]
             ax.semilogy(range(len(errors)), errors, ls=ls, marker="o", ms=3, color=COLOR[method], label=label)
         for gamma in (1e-4, 1e-8):
             ax.axhline(2 / math.sqrt(27) * math.sqrt(gamma), color="#999", lw=0.7)
@@ -153,6 +162,7 @@ def fig_e1_history() -> None:
 def fig_e2_starting_points() -> None:
     rows = load("e2")
     ref = [u for u, _ in real_roots(0.9)]
+    branch_label = _branch_labels_r09()
     annots = {  # interval labels: see "Phân bố nghiệm theo khoảng điểm đầu" in results/summary.md
         "newton": [(0.165, 0.275, "[0; 0.3333]", "stable", "center", "bottom"),
                    (0.32, 1.245, "[0.3334; 0.3447]", "outside_domain", "right", "top"),
@@ -169,10 +179,13 @@ def fig_e2_starting_points() -> None:
     for ax, method in zip(axes, ("newton", "secant")):
         sel = [row for row in rows if row["method"] == method]
         for kind in BRANCH_COLOR:
-            pts = [(float(row["initial"].strip("()").split(",")[0]), min(max(float(row["root"]), -0.2), 1.5))
-                   for row in sel if row["branch"] == kind]
+            pts = [
+                (float(row["initial"].strip("()").split(",")[0]), min(max(float(row["root"]), -0.2), 1.5))
+                for row in sel
+                if row["branch"] == kind and row["root"] != ""
+            ]
             if pts:
-                ax.scatter(*zip(*pts), s=0.6, lw=0, color=BRANCH_COLOR[kind], label=BRANCH_LABEL[kind], zorder=3, rasterized=True)
+                ax.scatter(*zip(*pts), s=0.6, lw=0, color=BRANCH_COLOR[kind], label=branch_label[kind], zorder=3, rasterized=True)
         for u in ref:
             ax.axhline(u, color="#b5b3ad", lw=0.8, ls="--")
         ax.axvline(1 / 3, color="#b5b3ad", lw=0.8)
@@ -248,7 +261,8 @@ def fig_e3b() -> None:
     xs = [math.log10(1 / g) for g in GAMMAS]
 
     def sel(method: str, tau: float, stop: str) -> list[dict[str, str]]:
-        return [row for row in rows if row["method"] == method and float(row["tol"]) == tau and row["stop"] == stop]
+        matched = [row for row in rows if row["method"] == method and float(row["tol"]) == tau and row["stop"] == stop]
+        return sorted(matched, key=lambda row: float(row["gamma"]), reverse=True)
 
     fig, (a, b) = plt.subplots(1, 2, figsize=(7.8, 3.8))
     tau = 1e-8

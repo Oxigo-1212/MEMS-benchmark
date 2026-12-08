@@ -1,10 +1,12 @@
-"""22 unit tests verifying Section 3 analytical claims and Section 5 solver conventions."""
+"""Unit tests verifying Section 3 analytical claims, Section 5 solver conventions, and edge cases."""
 
 import math
 from pathlib import Path
 
 from mpmath import mp
+import pytest
 
+from methods import bisection
 from objects import BenchmarkTest, Problem
 from parser import parse_tests
 from solver import run_test, solve_all
@@ -207,9 +209,69 @@ def test_error_at_pull_in_measured_against_float64_left_root() -> None:
 
 
 def test_last_step_is_the_stopping_quantity() -> None:
-    newton_res, bisection_res = solve_all([
+    newton_res, secant_res, bisection_res = solve_all([
+        BenchmarkTest("n", "newton", 0.9, 0.0, 1e-12, 100, "step"),
         BenchmarkTest("s", "secant", 0.9, (0.0, 0.1), 1e-12, 100, "step"),
         BenchmarkTest("b", "bisection", 0.9, (0.0, 1.0 / 3.0), 1e-12, 200, "step"),
     ])
     assert newton_res.last_step is not None and newton_res.last_step <= 1e-12
+    assert secant_res.last_step is not None and secant_res.last_step <= 1e-12
     assert bisection_res.last_step is not None and bisection_res.last_step <= 1e-12
+
+
+# --- Group 4: Edge cases and input validation --------------------------------
+
+
+def test_zero_voltage_reference_roots_and_classification() -> None:
+    p = Problem(0.0)
+    refs = p.reference_roots()
+    assert refs["stable"] == mp.mpf(0)
+    assert refs["unstable"] is None
+    assert refs["critical"] is None
+    assert refs["outside"] == mp.mpf(1)
+    assert p.solve() == 0.0
+    assert p.classify_branch(0.0, "converged") == "stable"
+
+
+def test_non_converged_outside_domain_is_unresolved() -> None:
+    p = Problem(0.9)
+    assert p.classify_branch(1.5, "max_iter") == "unresolved"
+    assert p.classify_branch(1.5, "zero_denominator") == "unresolved"
+    assert p.classify_branch(1.5, "converged") == "outside_domain"
+
+
+def test_bisection_stops_immediately_on_exact_endpoint_root() -> None:
+    gen = bisection((0.0, 1.0), lambda x: -x, lambda _x: -1.0)
+    assert next(gen) == (0.0, 0.0, None)
+    with pytest.raises(StopIteration) as exc_info:
+        next(gen)
+    assert exc_info.value.value == "converged"
+
+
+def test_overflow_and_nonfinite_residual_do_not_crash() -> None:
+    huge_res = run_test(BenchmarkTest("huge", "newton", 0.9, 1e160, 1e-12, 100, "step"))
+    inf_f_res = run_test(BenchmarkTest("inf_f", "newton", 0.9, 1e105, 1e-12, 100, "step"))
+    assert huge_res.status == "nonfinite" and huge_res.root is None
+    assert inf_f_res.status == "nonfinite" and inf_f_res.root is None
+
+
+def test_int_initial_accepted_and_bad_tuple_length_rejected() -> None:
+    newton_res = run_test(BenchmarkTest("int_init", "newton", 0.9, 0, 1e-12, 100, "step"))
+    secant_bad = run_test(BenchmarkTest("short_tuple", "secant", 0.9, (0.0,), 1e-12, 100, "step"))  # type: ignore[arg-type]
+    assert newton_res.status == "converged"
+    assert secant_bad.status == "nonfinite"
+
+
+def test_parser_raises_on_missing_file_and_invalid_arity(tmp_path: Path) -> None:
+    with pytest.raises(FileNotFoundError):
+        parse_tests(tmp_path / "does_not_exist.txt")
+
+    bad_arity = tmp_path / "bad_arity.txt"
+    bad_arity.write_text("[t1]\nmethod = newton\nr = 0.9\ninitial = 0.0, 0.1\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="requires 1 initial"):
+        parse_tests(bad_arity)
+
+
+def test_solver_validates_stop_mode() -> None:
+    with pytest.raises(ValueError, match="Unsupported stop mode"):
+        run_test(BenchmarkTest("bad_stop", "newton", 0.9, 0.0, 1e-12, 100, "bogus"))

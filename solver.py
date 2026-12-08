@@ -6,6 +6,7 @@ from methods import bisection, newton, secant
 from objects import BenchmarkTest, Problem, Result
 
 METHODS = {"bisection": bisection, "newton": newton, "secant": secant}
+STOP_MODES = {"step", "residual"}
 
 
 def run_test(test: BenchmarkTest, *, verbose: bool = False) -> Result:
@@ -13,6 +14,12 @@ def run_test(test: BenchmarkTest, *, verbose: bool = False) -> Result:
     method_fn = METHODS.get(test.method)
     if method_fn is None:
         raise ValueError(f"Unsupported method: {test.method!r}")
+    if test.stop not in STOP_MODES:
+        raise ValueError(f"Unsupported stop mode: {test.stop!r}; expected 'step' or 'residual'")
+    if not math.isfinite(test.tol) or test.tol < 0.0:
+        raise ValueError(f"tol must be a non-negative finite number; got {test.tol!r}")
+    if test.max_iter < 0:
+        raise ValueError(f"max_iter must be >= 0; got {test.max_iter!r}")
 
     problem = Problem(test.r)
     f_evals = 0
@@ -43,7 +50,7 @@ def run_test(test: BenchmarkTest, *, verbose: bool = False) -> Result:
             status = stop.value or "max_iter"
             break
 
-        if not math.isfinite(u_next):
+        if not (math.isfinite(u_next) and math.isfinite(f_next)):
             status = "nonfinite"
             break
 
