@@ -15,8 +15,8 @@ class Result:
     df_evals: int
     history: tuple[float, ...]
     message: str
-    true_root: float | None = None
-    abs_error: float | None = None
+    true_root: float | None = None  # analytical target root (u_s for r < 1, 1/3 for r = 1)
+    abs_error: float | None = None  # 50-digit |root - target| (uses float64 left root at r = 1)
     branch: str | None = None
     post_check: bool = False
     last_step: float | None = None  # stopping quantity seen at the last iteration: |u_n - u_{n-1}| (bisection: half-width)
