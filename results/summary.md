@@ -17,7 +17,7 @@ Số trong ngoặc là chi phí f + f'. Cột hiệu = |u_n - u_{n-1}| lúc dừ
 | 1e-9 | 2.43e-05 | 39 (41) | 22 (45) | 0 | 0 | 7.5e-13 | 27 (29) | 0 | 0 | 7.7e-13 |
 | 1e-10 | 7.7e-06 | 36 (38) | 22 (45) | 0 | 0 | 1.5e-12 | 29 (31) | 0 | 0 | 3.4e-12 |
 | r = 1 | - | - | 29 (59) | 0 | 0 | 2.4e-09 | 38 (40) zero_denominator | 2.5e-09 | 2.8e-17 | 2.8e-10 |
-| r = 1.01 | - | - | 100 (201) | 4.0e-02 | 1.5e-03 | - | 100 (102) max_iter | 3.2e-02 | 1.5e-03 | - |
+| r = 1.01 | - | - | 100 (201) max_iter | 4.0e-02 | 1.5e-03 | - | 100 (102) max_iter | 3.2e-02 | 1.5e-03 | - |
 
 f'(u*) tại nghiệm trái của bài toán float64 (r = 1): 5.7e-09
 
@@ -29,7 +29,7 @@ Số bước tăng thêm mỗi khi gamma giảm 10 lần, từ gamma = 1e-1 tớ
 - ngưỡng theta = (n_D + 1 - n_N) / n_N, gamma = 1e-1..1e-8: từ 0.29 (gamma = 1e-1) đến 0.46 (gamma = 1e-5)
 - ngưỡng theta = (n_D + 1 - n_N) / n_N, gamma = 1e-1..1e-10: từ 0.27 (gamma = 1e-9) đến 0.46 (gamma = 1e-5)
 - e1_newton_r1.01_1000: converged sau 260 bước, u = 1.3348
-- e1_secant_r1.01_1000: converged sau 557 bước, u = 1.3348
+- e1_secant_r1.01_1000: max_iter sau 1000 bước, u = 0.3128
 
 Chạy lại với độ chính xác cao (50 chữ số có nghĩa), dừng theo (S), tau = 1e-12:
 
